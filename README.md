@@ -3,7 +3,7 @@
 Spigot-Plugin (Minecraft 26.3) für **Varo** mit **PvP-Schwerpunkt**: Zweierteams, ein Leben,
 schrumpfende Grenze – plus Ortung und Kill-Belohnungen, damit gekämpft statt gebunkert wird.
 
-Im **Automodus** läuft der Server ohne Admin: Lobby, Abstimmung über die Dauer (30 min / 1 h / 2 h / 3 h, 4–30 Spieler),
+Im **Automodus** läuft der Server ohne Admin: Lobby, Abstimmung über die Dauer (30 min / 1 h / 2 h / 3 h, 2–30 Spieler),
 Auto-Start, alle Phasen auf die Dauer skaliert, Siegerehrung, neue Welt, nächste Runde.
 Statistik in SQLite.
 
@@ -14,7 +14,7 @@ Ziel-Server: nc3 mc6 (Port 25570).
 
 - Lobby (Hauptwelt): Uhr = Spieldauer wählen, Farbstoff = bereit; Seitenleiste mit Stimmen und Countdown
 - Teams: `/vp team <spieler>` (gegenseitig = Team), Rest wird zugelost, Einzelspieler +4 Herzen
-- Auto-Start ab 4 Spielern (3 min), voll (30) oder alle bereit → 30 s
+- Auto-Start ab 2 Spielern (3 min), voll (30) oder alle bereit → 30 s; 2 Spieler = 1 gegen 1
 - Spielwelt `vapvp_game`, Grenze nach Teamanzahl und Dauer, Startpodeste mit 10 s Bewegungssperre
 - Friedenszeit 10 % der Dauer, danach PvP; kein Friendly Fire
 - Tod = raus → Zuschauer (`/vp spec <spieler>`, eigener Chat)

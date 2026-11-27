@@ -11,6 +11,7 @@ import java.util.Set;
  * Bildet die Teams beim Start: feste Paare aus der Lobby bleiben zusammen, alle anderen werden
  * zufällig zugelost, bei ungerader Zahl bleibt ein Einzelspieler. Spieler über maxPlayers werden
  * Zuschauer (Paare zählen dabei als Ganzes, Reihenfolge = Beitrittsreihenfolge).
+ * Ergäbe das nur ein einziges Team (z. B. genau 2 Spieler), spielt jeder für sich (1 gegen 1).
  */
 public final class TeamPairing {
 
@@ -76,6 +77,10 @@ public final class TeamPairing {
         }
         if (singles.size() % 2 == 1) {
             teams.add(List.of(singles.getLast()));
+        }
+        if (teams.size() == 1 && teams.getFirst().size() > 1) {
+            List<T> only = teams.removeFirst();
+            only.forEach(p -> teams.add(List.of(p)));
         }
         return new Result<>(teams, overflow);
     }

@@ -59,7 +59,7 @@ public record VaPvPConfig(
                 durations,
                 c.getInt("auto.default-duration", 60),
                 new AutoStartPolicy(
-                        Math.max(2, c.getInt("auto.min-players", 4)),
+                        Math.max(2, c.getInt("auto.min-players", 2)),
                         Math.max(2, c.getInt("auto.max-players", 30)),
                         Math.max(5, c.getInt("auto.countdown-long", 180)),
                         Math.max(5, c.getInt("auto.countdown-short", 30))),

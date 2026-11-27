@@ -86,11 +86,13 @@ oder am Spawn Fallen zu bauen. Im Klassik-Modus kann die Spielleitung zusätzlic
 2. Teams bilden: `/vp team <spieler>` lädt ein, der andere bestätigt mit demselben Befehl.
    Wer beim Start keinen Partner hat, wird **zufällig** zugelost. Bei ungerader Spielerzahl spielt
    ein Spieler allein und bekommt **+4 Herzen** Maximalleben.
+   Sind nur **2 Spieler** da, spielen sie **1 gegen 1** (auch wenn sie ein Team gebildet haben).
+   Dann gibt es keine Extra-Herzen.
 3. **Dauer wählen:** Jeder Spieler stimmt per Lobby-Menü ab: **30 min / 1 h / 2 h / 3 h**.
    Mehrheit gewinnt, bei Gleichstand die kürzere Dauer.
-4. **Start:** Sind mindestens **4 Spieler** (2 Teams) da, beginnt ein Countdown von **3 Minuten**.
+4. **Start:** Sind mindestens **2 Spieler** da, beginnt ein Countdown von **3 Minuten**.
    Bei voller Lobby (**30 Spieler** = 15 Teams; weitere Spieler werden Zuschauer) oder wenn alle „bereit“ geklickt haben: **30 Sekunden**.
-   Fällt die Spielerzahl unter 4, wird der Countdown abgebrochen.
+   Fällt die Spielerzahl unter 2, wird der Countdown abgebrochen.
 5. Wer nach dem Start kommt, ist **Zuschauer** und spielt die nächste Runde.
 
 ### 6.2 Startausrüstung

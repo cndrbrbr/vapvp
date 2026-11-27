@@ -239,11 +239,6 @@ public final class RoundManager {
 
         var result = TeamPairing.pair(lobby.players(), lobby.pairs(), cfg.autoStart().maxPlayers(), random);
         List<List<UUID>> teamLists = new ArrayList<>(result.teams());
-        if (teamLists.size() < 2) { // z. B. erzwungener Start mit 2 Spielern → jeder für sich
-            List<UUID> all = teamLists.stream().flatMap(List::stream).toList();
-            teamLists.clear();
-            all.forEach(u -> teamLists.add(List.of(u)));
-        }
         if (teamLists.size() < 2) {
             Msg.broadcast(ChatColor.RED + "Zu wenige Spieler – Start abgebrochen.");
             phase = Phase.LOBBY;
@@ -273,9 +268,11 @@ public final class RoundManager {
         setupBoardTeams(teams);
         List<Location> spots = podests(center, teams);
 
+        // Extra-Herzen nur für einen Einzelspieler unter Zweierteams, nicht im 1 gegen 1
+        boolean mixed = teams.stream().anyMatch(t -> t.members().size() > 1);
         int idx = 0;
         for (GameTeam t : teams) {
-            double maxHealth = 20 + (t.members().size() == 1 ? cfg.soloBonusHearts() * 2 : 0);
+            double maxHealth = 20 + (mixed && t.members().size() == 1 ? cfg.soloBonusHearts() * 2 : 0);
             for (UUID u : t.members()) {
                 Player p = Bukkit.getPlayer(u);
                 lobby.leave(u);
@@ -307,7 +304,7 @@ public final class RoundManager {
     private static String mates(GameTeam t, UUID self) {
         List<String> others = t.members().stream().filter(u -> !u.equals(self))
                 .map(u -> Bukkit.getOfflinePlayer(u).getName()).toList();
-        return others.isEmpty() ? "Du spielst allein (mit Extra-Herzen)" : "mit " + String.join(", ", others);
+        return others.isEmpty() ? "Du spielst allein" : "mit " + String.join(", ", others);
     }
 
     /** Startpunkte im Kreis um den Spawn; Teammitglieder stehen nebeneinander. */

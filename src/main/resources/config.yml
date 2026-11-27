@@ -11,7 +11,8 @@ auto:
   durations: [30, 60, 120, 180]
   # Dauer, wenn niemand abstimmt
   default-duration: 60
-  min-players: 4
+  # 2 Spieler = 1 gegen 1
+  min-players: 2
   max-players: 30
   # Countdown in der Lobby, sobald min-players erreicht sind
   countdown-long: 180
@@ -21,7 +22,7 @@ auto:
   start-freeze: 10
   # Siegerehrung, danach zurück in die Lobby
   end-celebration: 30
-  # Zusätzliche Herzen für einen Einzelspieler bei ungerader Spielerzahl
+  # Zusätzliche Herzen für einen Einzelspieler bei ungerader Spielerzahl (nicht im 1 gegen 1)
   solo-bonus-hearts: 4
 
   scaling:

@@ -111,7 +111,7 @@ io.github.cndrbrbr.vapvp
 
 Alle Faktoren stehen in `config.yml` unter `auto.scaling`. Die Dauer-Optionen sind eine Liste
 (`auto.durations: [30, 60, 120, 180]`), d. h. weitere Dauern brauchen keinen Code. Unit-Tests prüfen
-die Tabelle aus rules.md 6.3 für alle vier Dauern. Spielerzahl: `auto.min-players: 4`, `auto.max-players: 30`.
+die Tabelle aus rules.md 6.3 für alle vier Dauern. Spielerzahl: `auto.min-players: 2`, `auto.max-players: 30`.
 
 ## 6. Datenmodell (SQLite)
 

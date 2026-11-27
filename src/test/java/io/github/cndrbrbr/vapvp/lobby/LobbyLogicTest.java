@@ -66,9 +66,34 @@ class LobbyLogicTest {
     }
 
     @Test
+    void twoPlayersPlayOneVsOne() {
+        var res = TeamPairing.pair(List.of("a", "b"), List.of(), 30, new Random(1));
+        assertEquals(List.of(List.of("a"), List.of("b")), res.teams().stream().sorted((x, y) -> x.getFirst().compareTo(y.getFirst())).toList());
+        // auch wenn sie ein Team gebildet haben
+        var res2 = TeamPairing.pair(List.of("a", "b"), List.of(List.of("a", "b")), 30, new Random(1));
+        assertEquals(2, res2.teams().size());
+        assertTrue(res2.teams().stream().allMatch(t -> t.size() == 1));
+    }
+
+    @Test
+    void threePlayersPairPlusSolo() {
+        var res = TeamPairing.pair(List.of("a", "b", "c"), List.of(), 30, new Random(1));
+        assertEquals(2, res.teams().size());
+        assertEquals(3, res.teams().stream().mapToInt(List::size).sum());
+    }
+
+    @Test
+    void countdownStartsWithTwo() {
+        AutoStartPolicy p = new AutoStartPolicy(2, 30, 180, 30);
+        assertEquals(AutoStartPolicy.NONE, p.next(AutoStartPolicy.NONE, 1, 0));
+        assertEquals(180, p.next(AutoStartPolicy.NONE, 2, 0));
+        assertEquals(30, p.next(180, 2, 2));
+    }
+
+    @Test
     void invalidPairsIgnored() {
-        var res = TeamPairing.pair(List.of("a", "b"), List.of(List.of("a", "x"), List.of("a", "a")), 30, new Random(1));
-        assertEquals(1, res.teams().size());
-        assertEquals(2, res.teams().getFirst().size());
+        var res = TeamPairing.pair(List.of("a", "b", "c", "d"), List.of(List.of("a", "x"), List.of("a", "a")), 30, new Random(1));
+        assertEquals(2, res.teams().size());
+        assertTrue(res.teams().stream().allMatch(t -> t.size() == 2));
     }
 }

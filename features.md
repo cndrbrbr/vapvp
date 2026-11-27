@@ -20,12 +20,12 @@
 |---|---|---|
 | F2.1 | Lobby-Welt (kleine Plattform), Spieler landen beim Join dort im Abenteuermodus | M |
 | F2.2 | Team-Einladung `/vp team <spieler>` (gegenseitig = Team), auflösen mit `/vp team verlassen` | M |
-| F2.3 | Zufälliges Zulosen ohne Partner, Einzelspieler bei ungerader Zahl mit +4 Herzen | M |
+| F2.3 | Zufälliges Zulosen ohne Partner, Einzelspieler bei ungerader Zahl mit +4 Herzen; 2 Spieler → 1 gegen 1 ohne Bonus | M |
 | F2.4 | Abstimmung über die Dauer per Hotbar-Item + Menü (30 min / 1 h / 2 h / 3 h), Anzeige im Scoreboard | M |
 | F2.5 | „Bereit“-Knopf | S |
-| F2.6 | Auto-Start: min. 4 Spieler → 3 min Countdown, voll/alle bereit → 30 s, Abbruch bei < 4 | M |
+| F2.6 | Auto-Start: min. 2 Spieler → 3 min Countdown, voll/alle bereit → 30 s, Abbruch bei < 2 | M |
 | F2.7 | Nachzügler nach dem Start → Zuschauer | M |
-| F2.8 | Mindest-/Höchstspielerzahl (Standard 4 / 30, Überzählige → Zuschauer) und Dauer-Optionen konfigurierbar | M |
+| F2.8 | Mindest-/Höchstspielerzahl (Standard 2 / 30, Überzählige → Zuschauer) und Dauer-Optionen konfigurierbar | M |
 
 ## F3 Automodus – Zeitskalierung
 

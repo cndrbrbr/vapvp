@@ -15,7 +15,7 @@ sich ohne Admin selbst: Lobby, Start, Spiel, Siegerehrung, neue Welt, nächste R
 
 1. **Vollautomatisch:** Eine Runde startet, läuft und endet ohne Spielleitung, danach beginnt die
    nächste. Auch ein Neustart des Servers wird selbständig behandelt.
-2. **Skalierend:** Dieselben Regeln funktionieren für 30 min, 1 h, 2 h und 3 h und für 4–30 Spieler.
+2. **Skalierend:** Dieselben Regeln funktionieren für 30 min, 1 h, 2 h und 3 h und für 2–30 Spieler (2 Spieler = 1 gegen 1).
 3. **PvP statt Bunkern:** Ortung, Kill-Belohnung und schrumpfende Grenze erzwingen Kämpfe.
 4. **Fair und nachvollziehbar:** Jede automatische Entscheidung wird in SQLite gespeichert.
 5. **Wiederspielwert:** Statistik und Ranglisten über alle Runden hinweg.
@@ -70,7 +70,7 @@ sich ohne Admin selbst: Lobby, Start, Spiel, Siegerehrung, neue Welt, nächste R
 
 - Teamgröße **2** (fest).
 - **Automodus** mit Dauer **30 min / 1 h / 2 h / 3 h**, vollautomatisch, ohne Admin.
-- **4 bis 30 Spieler** pro Runde.
+- **2 bis 30 Spieler** pro Runde; bei genau 2 Spielern **1 gegen 1**.
 - **Klassik-Modus zurückgestellt.**
 - Ausgeschiedene dürfen **zuschauen**.
 - Datenhaltung in **SQLite**.
