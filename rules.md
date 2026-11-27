@@ -1,128 +1,173 @@
 # VaPvP – Regeln
 
-> Entwurf v0.1 – Stand 2026-11-27. VaPvP setzt die Regeln von **Varo** um, verschiebt aber den
+> Entwurf v0.2 – Stand 2026-11-27. VaPvP setzt die Regeln von **Varo** um, verschiebt aber den
 > Schwerpunkt vom Überleben zum **Kampf**: Wer sich versteckt, wird gefunden, wer kämpft, wird
 > belohnt. Alle Zahlen sind Standardwerte und in der `config.yml` einstellbar.
 
+Es gibt zwei Spielmodi:
+
+| | **Automodus** (Hauptmodus) | **Klassik-Modus** |
+|---|---|---|
+| Dauer | eine Runde von **30 min, 1 h oder 2 h** am Stück | mehrere Wochen, Folgen pro Tag |
+| Spielleitung | **keine** – Start, Ablauf, Ende, Neustart automatisch | Admin legt Teams an und startet |
+| Zeitskala | alles skaliert auf die gewählte Dauer | Spieltage |
+
+Die Abschnitte 1–5 gelten für beide Modi, Abschnitt 6 nur für den Automodus, Abschnitt 7 nur für
+den Klassik-Modus.
+
+---
+
 ## 1. Grundprinzip
 
-- Gespielt wird in **Teams zu 2 Spielern** (konfigurierbar 1–3).
-- Jeder Spieler hat **genau ein Leben**. Wer stirbt, ist raus – endgültig.
-- Ein Team ist ausgeschieden, wenn alle Mitglieder tot oder disqualifiziert sind.
+- Gespielt wird in **Teams zu 2 Spielern**.
+- Jeder Spieler hat **genau ein Leben**. Wer stirbt, ist raus und wird **Zuschauer**.
+- Ein Team ist ausgeschieden, wenn beide Mitglieder tot oder disqualifiziert sind.
 - **Das letzte überlebende Team gewinnt.**
 
-## 2. Spielzeit (Folgen)
+## 2. Kampfregeln (PvP-Schwerpunkt)
 
-| Regel | Standard |
-|---|---|
-| Länge einer Folge | **20 Minuten** |
-| Folgen pro Tag | **1** (nicht nachholbar über mehr als 1 zusätzliche Folge) |
-| Tageswechsel | 06:00 Uhr Serverzeit |
-| Mindestspielzeit | **3 Folgen pro Woche**, sonst Strike (siehe 6.) |
-
-- Mit dem Einloggen beginnt die Folge, die Restzeit steht in der Actionbar.
-- Nach Ablauf wird der Spieler automatisch ausgeloggt – **außer er ist im Kampf** (siehe 4.).
-- Freiwilliges Ausloggen beendet die Folge; die restliche Zeit verfällt.
-- Teammitglieder dürfen getrennt spielen.
-
-## 3. Start und Schutzzeiten
-
-1. Alle Spieler stehen auf Startpodesten rund um den Spawn, Countdown 60 s, Bewegung gesperrt.
-2. Nach dem Start gilt **Friedenszeit von 15 Minuten** (kein PvP). Danach ist PvP dauerhaft an.
-3. **Login-Schutz:** In den ersten **15 Sekunden** nach dem Einloggen ist man unverwundbar,
-   darf aber selbst nicht angreifen und sich nicht weiter als 5 Blöcke bewegen (Lagecheck).
-4. Es gibt **keine** weitere Schutzzeit – auch nicht nachts oder in der eigenen Basis.
-
-## 4. Kampfregeln (PvP-Schwerpunkt)
-
+- **Friedenszeit** nach dem Start: kein PvP (Dauer siehe 6.3 bzw. 7).
 - **Kampfmarkierung:** Wer einen Spieler trifft oder getroffen wird, ist **30 Sekunden** im Kampf.
-- Im Kampf gilt:
-  - Ausloggen ist verboten. Wer es trotzdem tut (oder rausfliegt), lässt einen **Platzhalter**
-    (wehrloser Körper mit vollem Inventar) für 30 s stehen. Stirbt der Platzhalter, ist der
-    Spieler tot. → zusätzlich 1 Strike.
-  - Die Folge endet nicht, bevor die Markierung abgelaufen ist.
-  - Enderperlen und Chorusfrüchte haben 15 s Abklingzeit.
-- **Ausloggen in Gegnernähe:** Steht ein Gegner innerhalb von **50 Blöcken**, verzögert sich das
-  reguläre Ausloggen am Folgenende, bis der Abstand größer ist (max. 2 Minuten, dann Platzhalter).
-- **Kopfgeld / Kill-Belohnung:** Wer einen Gegner tötet, erhält
-  - den **Kopf** des Opfers (Trophäe, zählt in der Rangliste),
-  - **+5 Minuten** auf die aktuelle Folge,
-  - einen **Goldenen Apfel**.
-- **Kill-Ansage:** Jeder Tod wird im Chat und im Discord-Kanal verkündet (Täter, Opfer, Waffe).
-  Der Ort wird **nicht** genannt.
+  - Ausloggen im Kampf → es bleibt ein **Platzhalter** (wehrloser Körper mit vollem Inventar)
+    stehen. Stirbt er, ist der Spieler tot. Zusätzlich 1 Strike.
+  - Enderperlen und Chorusfrüchte haben im Kampf 15 s Abklingzeit.
+- **Kein Friendly Fire** im eigenen Team.
+- **Kill-Belohnung** für den Täter:
+  - der **Kopf** des Opfers (Trophäe, zählt in der Rangliste),
+  - ein **Goldener Apfel**,
+  - eine Ladung **Ortungskompass** (zeigt 60 s auf den nächsten Gegner).
+- **Kill-Ansage** im Chat (Täter, Opfer, Waffe, noch lebende Teams). Kein Ort.
 
-## 5. Kein Verstecken – Ortung
+## 3. Ortung – kein Verstecken
 
-Damit Kämpfe stattfinden, werden Positionen regelmäßig preisgegeben:
+- Regelmäßig werden die **Koordinaten aller Teams** veröffentlicht (Ortung).
+- Teams, die zu lange **keinen Kampf** hatten, werden zusätzlich einzeln geortet und kurz zum
+  **Leuchten** gebracht (für alle durch Wände sichtbar).
+- Im **Finale** zeigt jedem Spieler dauerhaft ein Kompass zum nächsten Gegner.
+- Intervalle: siehe 6.3 (Automodus) bzw. 7 (Klassik).
 
-| Auslöser | Folge |
-|---|---|
-| Alle 3 Tage (Spieltage) | **Ortungstag:** Koordinaten aller Teams (Chunk-genau) werden veröffentlicht |
-| Team hat 5 Spieltage keinen Kampf gehabt | Koordinaten dieses Teams werden veröffentlicht |
-| Strike Nr. 1 | Koordinaten werden veröffentlicht |
-| Ab Phase „Finale“ (siehe 7.) | Alle Spieler werden dauerhaft mit Kompass zum nächsten Gegner geortet |
-
-- Jeder Spieler bekommt nach jedem eigenen Kill einen **Ortungskompass** mit einer Ladung
-  (zeigt 60 s lang auf den nächsten Gegner außerhalb des eigenen Teams).
-
-## 6. Strikes
-
-Regelverstöße werden mit Strikes bestraft. Strikes verfallen **nicht**.
+## 4. Strikes
 
 | Strike | Strafe |
 |---|---|
-| 1 | Koordinaten des Teams werden veröffentlicht |
-| 2 | Inventar und Endertruhe des Spielers werden geleert |
+| 1 | Team wird sofort geortet und leuchtet 30 s |
+| 2 | Inventar des Spielers wird geleert |
 | 3 | **Ausscheiden** des Spielers |
 
-Strikes gibt es automatisch für:
-- Kampf-Logout (4.)
-- weniger als 3 Folgen in einer Woche (2.)
-- Benutzung verbotener Gegenstände (8.), sofern nicht schon technisch verhindert
+Strikes gibt es automatisch für Kampf-Logout und für Versuche, verbotene Gegenstände zu benutzen
+oder am Spawn Fallen zu bauen. Im Klassik-Modus kann die Spielleitung zusätzlich Strikes vergeben.
 
-Strikes durch die Spielleitung (manuell) für: Spawn-Trapping, Ausnutzen von Bugs, Absprachen
-zwischen Teams (Teaming), Beleidigungen, Hacks/Mods (dann sofort Disqualifikation).
+## 5. Welt, Gegenstände, Truhen
 
-## 7. Welt und Grenze
-
-- Startgröße der Welt: **1500 × 1500 Blöcke** (Weltgrenze um den Spawn).
-- Die Grenze schrumpft **jeden Tag um 100 Blöcke** bis auf **200 × 200**.
-- Sind nur noch **3 Teams** übrig, beginnt das **Finale**:
-  - Grenze schrumpft innerhalb von 3 Tagen auf 100 × 100,
-  - dauerhafte Ortung (5.),
-  - Folgenlänge 30 Minuten.
-- Wer außerhalb der Grenze steht, nimmt Schaden (1 Herz / 2 s).
-- **Nether** ist erlaubt (Grenze skaliert 1:8), **End** ist gesperrt.
-- Beim Spawn gilt ein Radius von 50 Blöcken: kein Bauen von Fallen, keine Lava, kein TNT.
-
-## 8. Verbotene und begrenzte Gegenstände
+- Die **Weltgrenze schrumpft** im Lauf des Spiels. Außerhalb: 1 Herz Schaden alle 2 s.
+- **Nether** erlaubt (Grenze 1:8), **End** gesperrt.
+- Spawn-Schutz 30 Blöcke: kein Bauen, keine Lava, kein TNT.
+- Verboten bzw. begrenzt:
 
 | Gegenstand | Regel |
 |---|---|
-| Verzauberter Goldener Apfel | verboten (nicht herstellbar, wird entfernt) |
-| Stärke-Trank II | verboten |
-| Schaden-/Gift-Wurftränke | verboten |
+| Verzauberter Goldener Apfel | verboten |
+| Stärke-Trank II, Schaden-/Gift-Wurftränke | verboten |
 | Totem der Unsterblichkeit | verboten |
 | End-Kristall, Bett/Respawn-Anker als Sprengmittel | verboten |
-| Schutz IV auf Rüstung | maximal Schutz III |
-| Schärfe auf Schwert/Axt | maximal Schärfe III |
+| Schutz auf Rüstung | max. III |
+| Schärfe auf Schwert/Axt | max. III |
 | Streitkolben (Mace) | Dichte max. II, kein Bruch |
 | Goldene Äpfel | max. 16 im Inventar |
 
-Verbotene Gegenstände werden vom Plugin verhindert (Herstellen, Verzaubern, Handel, Loot).
+- Truhen, Fässer und Shulker-Kisten sind für das **eigene Team gesperrt**. Andere können sie
+  **aufbrechen**: 20 s daneben stehen (Klassik: 60 s), das Besitzerteam wird benachrichtigt.
 
-## 9. Truhen und Basen
+## 6. Automodus
 
-- Truhen, Fässer und Shulker-Kisten werden beim Platzieren automatisch für das **eigene Team
-  gesperrt**. Andere können sie nur durch **Aufbrechen** öffnen: 60 s lang daneben stehen
-  (Fortschritt sichtbar, Besitzer wird benachrichtigt).
-- Basen dürfen nicht vollständig aus Grundgestein-ähnlich unzerstörbaren Blöcken bestehen
-  (Obsidian-Bunker > 5×5×5 sind verboten).
+### 6.1 Lobby und Teams
 
-## 10. Sonstiges
+1. Wer den Server betritt, landet in der **Lobby** (eigene kleine Welt).
+2. Teams bilden: `/vp team <spieler>` lädt ein, der andere bestätigt mit demselben Befehl.
+   Wer beim Start keinen Partner hat, wird **zufällig** zugelost. Bei ungerader Spielerzahl spielt
+   ein Spieler allein und bekommt **+4 Herzen** Maximalleben.
+3. **Dauer wählen:** Jeder Spieler stimmt per Lobby-Menü ab: **30 min / 1 h / 2 h**.
+   Mehrheit gewinnt, bei Gleichstand die kürzere Dauer.
+4. **Start:** Sind mindestens **4 Spieler** (2 Teams) da, beginnt ein Countdown von **3 Minuten**.
+   Bei voller Lobby (Standard 20 Spieler) oder wenn alle „bereit“ geklickt haben: **30 Sekunden**.
+   Fällt die Spielerzahl unter 4, wird der Countdown abgebrochen.
+5. Wer nach dem Start kommt, ist **Zuschauer** und spielt die nächste Runde.
 
-- Teamchat mit `!` am Anfang ist teamintern, sonst öffentlich.
-- Ausgeschiedene Spieler werden **Zuschauer** (nur an der Seite eines lebenden Spielers mit
-  dessen Zustimmung) oder verlassen den Server.
-- Die Spielleitung darf in Ausnahmefällen (Serverabsturz, Bug) Folgen gutschreiben oder Tode
-  rückgängig machen. Jede solche Entscheidung wird öffentlich protokolliert.
+### 6.2 Startausrüstung
+
+Damit auch kurze Runden kampfbetont sind, gibt es eine Startausrüstung je Dauer:
+
+| Dauer | Ausrüstung |
+|---|---|
+| 30 min | Eisenschwert, Eisenrüstung, Bogen + 16 Pfeile, Steinwerkzeug, 16 Steaks, 1 Goldener Apfel |
+| 1 h | Steinschwert, Lederrüstung, Steinwerkzeug, 8 Steaks |
+| 2 h | 4 Steaks |
+
+### 6.3 Zeitplan – skaliert auf die Dauer *T*
+
+Alle Phasen werden als **Anteil der Spieldauer** berechnet:
+
+| Ereignis | Anteil von *T* | 30 min | 1 h | 2 h |
+|---|---|---|---|---|
+| Friedenszeit | 0 – 10 % | 3 min | 6 min | 12 min |
+| Grenze beginnt zu schrumpfen | 20 % | 6 min | 12 min | 24 min |
+| Ortung aller Teams | alle 15 % ab 25 % | alle 4,5 min | alle 9 min | alle 18 min |
+| Inaktivitäts-Ortung (kein Kampf seit) | 15 % | 4,5 min | 9 min | 18 min |
+| **Finale** (Dauer-Ortung) | 75 % *oder* ≤ 3 Teams übrig | 22,5 min | 45 min | 90 min |
+| Grenze erreicht Endgröße 50 × 50 | 90 % | 27 min | 54 min | 108 min |
+| **Sudden Death** | 100 % | 30 min | 60 min | 120 min |
+
+Das Finale beginnt frühestens nach der Friedenszeit.
+
+**Startgröße der Welt** richtet sich nach Teamanzahl und Dauer
+(Fläche pro Team: 30 min ≈ 150 × 150, 1 h ≈ 225 × 225, 2 h ≈ 300 × 300):
+
+> Seitenlänge = √(Teams) × Basis(T), mindestens 200, höchstens 1500 Blöcke
+
+Beispiel: 6 Teams, 1 h → √6 × 225 ≈ **550 × 550**.
+
+### 6.4 Sudden Death und Unentschieden
+
+- Bei 100 % schrumpft die Grenze in 3 Minuten auf **10 × 10**, natürliche Regeneration ist aus,
+  alle Spieler leuchten.
+- Leben danach noch mehrere Teams, entscheidet in dieser Reihenfolge:
+  1. mehr lebende Spieler, 2. mehr Kills, 3. mehr verbleibende Herzen (Summe), 4. Los.
+
+### 6.5 Verbindungsabbruch
+
+- Wer das Spiel **verlässt** (egal ob im Kampf), lässt einen **Platzhalter** zurück, der bis zur
+  Rückkehr stehen bleibt und getötet werden kann. Ausloggen schützt also nie.
+- Rückkehr ist jederzeit möglich, solange der Platzhalter lebt.
+- Wer länger als **10 % von *T*** offline ist, scheidet aus; das Inventar fällt an der Stelle des
+  Platzhalters zu Boden.
+- Kampf-Logout gibt zusätzlich 1 Strike (siehe 2.).
+
+### 6.6 Zuschauer
+
+- Ausgeschiedene und Nachzügler sind im **Zuschauermodus**: frei fliegen innerhalb der Grenze,
+  unsichtbar, keine Interaktion.
+- `/vp spec <spieler>` hängt sich an einen lebenden Spieler.
+- Zuschauer haben einen **eigenen Chat**; lebende Spieler sehen ihn nicht (kein Verraten von
+  Positionen). Nach Spielende sehen wieder alle alles.
+
+### 6.7 Spielende und nächste Runde
+
+1. Siegerehrung 30 s (Titel, Feuerwerk, Statistik im Chat: Kills, Schaden, MVP).
+2. Alle kehren in die Lobby zurück, Ergebnis und Statistik sind gespeichert (`/vp top`).
+3. Die Spielwelt wird gelöscht und durch eine **neue Welt mit zufälligem Seed** ersetzt.
+   Danach öffnet die Lobby die nächste Abstimmung.
+
+## 7. Klassik-Modus (mehrtägig, mit Spielleitung)
+
+- Spielleitung legt Teams an (`/vp team create`) und startet (`/vp start`).
+- **Folgen:** 20 Minuten pro Tag, Tageswechsel 06:00, mindestens 3 Folgen pro Woche (sonst Strike).
+  Nach Ablauf automatischer Logout – außer im Kampf oder wenn ein Gegner näher als 50 Blöcke ist
+  (max. 2 min Verlängerung). Kill gibt +5 min Folgenzeit.
+- Login-Schutz 15 s nach dem Einloggen (unverwundbar, kein Angriff, max. 5 Blöcke Bewegung).
+- Kampf-Logout: Platzhalter 30 s.
+- Friedenszeit 15 min nach Start.
+- Grenze 1500 × 1500, schrumpft täglich um 100 bis 200 × 200; Finale ab 3 Teams:
+  in 3 Tagen auf 100 × 100, Folgen 30 min.
+- Ortungstag alle 3 Spieltage, Inaktivitäts-Ortung nach 5 Tagen ohne Kampf.
+- Die Spielleitung darf Strikes vergeben, disqualifizieren, Folgen gutschreiben und im Notfall
+  wiederbeleben. Jede solche Entscheidung wird öffentlich protokolliert.

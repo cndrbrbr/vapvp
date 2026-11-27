@@ -1,8 +1,11 @@
 # VaPvP
 
-Spigot-Plugin (Minecraft 26.3), das ein **Varo**-Event mit **PvP-Schwerpunkt** automatisch durchführt:
-Teams, ein Leben, begrenzte Folgen pro Tag, schrumpfende Grenze – plus Ortung und Kill-Belohnungen,
-damit gekämpft statt gebunkert wird.
+Spigot-Plugin (Minecraft 26.3) für **Varo** mit **PvP-Schwerpunkt**: Zweierteams, ein Leben,
+schrumpfende Grenze – plus Ortung und Kill-Belohnungen, damit gekämpft statt gebunkert wird.
+
+Im **Automodus** läuft der Server ohne Admin: Lobby, Abstimmung über die Dauer (30 min / 1 h / 2 h),
+Auto-Start, alle Phasen auf die Dauer skaliert, Siegerehrung, neue Welt, nächste Runde.
+Statistik in SQLite.
 
 Status: **Entwurf**
 

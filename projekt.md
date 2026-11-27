@@ -1,78 +1,87 @@
 # VaPvP – Projekt
 
-> Entwurf v0.1 – Stand 2026-11-27
+> Entwurf v0.2 – Stand 2026-11-27
 
 ## Idee
 
-VaPvP ist ein Spigot-Plugin, das ein Varo-Event auf einem Minecraft-Server automatisch durchführt.
-Varo lebt vom Grundsatz „ein Leben, begrenzte Spielzeit, letztes Team gewinnt“. In klassischen
-Runden verstecken sich viele Teams wochenlang in Bunkern – Kämpfe sind selten. VaPvP dreht das
-um: Ortung, Kill-Belohnungen und eine schnell schrumpfende Grenze sorgen dafür, dass **gekämpft
-wird**.
+VaPvP ist ein Spigot-Plugin, das Varo-Runden auf einem Minecraft-Server durchführt.
+Varo lebt vom Grundsatz „ein Leben, Teams zu zweit, letztes Team gewinnt“. Klassisch dauert eine
+Runde Wochen, und viele Teams verstecken sich in Bunkern. VaPvP macht daraus ein **kompaktes,
+kampfbetontes Spiel**: Im **Automodus** läuft eine Runde wahlweise **30 min, 1 h oder 2 h** – alle
+Phasen, die Grenze und die Ortung skalieren automatisch auf diese Dauer, und der Server betreibt
+sich ohne Admin selbst: Lobby, Start, Spiel, Siegerehrung, neue Welt, nächste Runde.
 
 ## Ziele
 
-1. Ein Varo-Event läuft **ohne ständige Spielleitung**: Folgen, Grenze, Ortung und Strafen
-   erledigt das Plugin.
-2. **PvP statt Bunkern**: Jedes Team hat mindestens alle 3 Spieltage einen Grund, sich zu bewegen.
-3. **Fair und nachvollziehbar**: Jede automatische Entscheidung (Strike, Ortung, Tod) wird
-   protokolliert und ist für alle sichtbar.
-4. **Robust**: Neustarts, Abstürze und Verbindungsabbrüche verfälschen das Spiel nicht.
-5. Eine Runde dauert mit 8–12 Teams ca. **2–3 Wochen**.
+1. **Vollautomatisch:** Eine Runde startet, läuft und endet ohne Spielleitung, danach beginnt die
+   nächste. Auch ein Neustart des Servers wird selbständig behandelt.
+2. **Skalierend:** Dieselben Regeln funktionieren für 30 min, 1 h und 2 h und für 4–20 Spieler.
+3. **PvP statt Bunkern:** Ortung, Kill-Belohnung und schrumpfende Grenze erzwingen Kämpfe.
+4. **Fair und nachvollziehbar:** Jede automatische Entscheidung wird in SQLite gespeichert.
+5. **Wiederspielwert:** Statistik und Ranglisten über alle Runden hinweg.
 
 ## Nicht-Ziele
 
-- Kein Minispiel-Netzwerk, kein Matchmaking, keine Lobby-Verwaltung über mehrere Server.
-- Keine Anti-Cheat-Lösung (wird separat eingesetzt).
+- Kein Netzwerk mit mehreren Spielservern, kein Matchmaking über Server hinweg.
+- Keine Anti-Cheat-Lösung (separat).
 - Keine Aufzeichnung/Videofunktion.
 
 ## Zielumgebung
 
 - Minecraft **26.3**, Spigot-API, Java 25 (wie BlockWatch und Correctness)
-- Eigener Server/Container für die Varo-Welt (z. B. eigener mc-Slot auf meckminecraft)
-- Discord-Webhook für die Bekanntmachungen
+- Ein eigener Server/Container nur für VaPvP (Lobby-Welt + wechselnde Spielwelt)
+- SQLite-Datei im Plugin-Ordner
 
 ## Beteiligte
 
 | Rolle | Aufgabe |
 |---|---|
-| Spielleitung | Teams anlegen, Start auslösen, manuelle Strikes, Notfälle |
-| Spieler | spielen ihre Folgen |
-| Zuschauer | Discord, Statusseite, BlueMap |
+| Spieler | bilden Teams, stimmen über die Dauer ab, spielen |
+| Zuschauer | Ausgeschiedene und Nachzügler, schauen im Spiel zu |
+| Betreiber | installiert das Plugin, passt bei Bedarf die Konfiguration an – greift ins Spiel nicht ein |
 
 ## Meilensteine
 
 | Version | Inhalt | Features |
 |---|---|---|
-| **0.1** | Grundgerüst: Phasen, Teams, Start mit Podesten, ein Leben, Sieg | F1.1–F1.5, F2.1–F2.3, F11.1–F11.3 |
-| **0.2** | Folgen und Kampf: Spielzeit, Kampfmarkierung, Platzhalter, Login-Schutz | F3, F4.1–F4.4 |
-| **0.3** | Welt: Grenze, End-Sperre, Spawn-Schutz, Gegenstandsregeln | F7.1–F7.4, F8 |
-| **0.4** | PvP-Schwerpunkt: Ortung, Kill-Belohnung, Finale | F4.6, F5 |
-| **0.5** | Moderation & Öffentlichkeit: Strikes, Discord, Rangliste | F6.1–F6.3, F10.1–F10.2 |
-| **0.6** | Truhen-Sperre, Testmodus | F9, F11.4 |
-| **1.0** | Testrunde mit echten Spielern, Balancing, Doku | – |
+| **0.1** | Kernrunde: Phasen, Lobby, Teams, Abstimmung, Auto-Start, ein Leben, Sieg, Zuschauer | F1, F2, F7.1–F7.3 |
+| **0.2** | Zeitskalierung: Zeitplan aus *T*, Grenze, Startausrüstung, Sudden Death | F3, F9.1–F9.3 |
+| **0.3** | Rundenwechsel: Welt löschen/neu erzeugen, Absturz-Wiederaufnahme, SQLite | F4, F11.1 |
+| **0.4** | Kampf und Ortung: Kampfmarkierung, Platzhalter, Kill-Belohnung, Ortung, Finale | F5, F6 |
+| **0.5** | Regeln: Strikes, Gegenstandsregeln, Ranglisten | F8.1–F8.2, F9.4–F9.5, F11.2 |
+| **0.6** | Truhen-Sperre, Testmodus, status.json | F10, F13.3, F11.4 |
+| **1.0** | Testrunden mit echten Spielern (je Dauer mind. eine), Balancing, Doku | – |
+| **1.x** | Klassik-Modus | F12 |
 
 ## Risiken
 
 | Risiko | Gegenmaßnahme |
 |---|---|
-| Serverabsturz während eines Kampfes tötet Spieler unfair | Platzhalter nur bei echtem Logout, nicht bei Shutdown; Notfall-`revive` |
-| Lag/Disconnect wird als Kampf-Logout gewertet | Kurze Kulanz (5 s Reconnect) vor Platzhalter; Protokoll für die Spielleitung |
-| Spieler finden Wege um die Gegenstandsregeln (neue Items in 26.x) | Regeln in `items.yml`, Verbot als Allowlist-Option |
-| Zu viel Ortung macht das Spiel frustrierend | Alle Intervalle konfigurierbar, Balancing in der Testrunde |
-| Zu wenig Spieler aktiv → Spiel stockt | Wochen-Mindestfolgen + Inaktivitäts-Ortung |
+| Neue Welt erzeugen ruckelt den Server | Erzeugen in der Lobbyphase, Chunks schrittweise (n pro Tick) vorgenerieren; Start erst, wenn fertig |
+| Zufälliger Seed liefert schlechten Spawn (Ozean, Berg) | Spawnsuche mit Biom-Prüfung, bis zu 10 Seeds probieren |
+| 30-min-Runde zu kurz für Varo-Gefühl | Startausrüstung, kleine Welt, Balancing in Testrunden |
+| Zu wenige Spieler → Server wartet ewig | Lobby-Anzeige „noch n Spieler fehlen“; Minimum konfigurierbar |
+| Absturz während der Runde | Zustand laufend in SQLite; Wiederaufnahme-Regel (F4.5) |
+| Platzhalter-Mechanik ausnutzbar/fehleranfällig | Platzhalter gegen Despawn/Chunk-Entladen schützen (Chunk-Ticket), Tests |
+| Absprachen zwischen Teams (Teaming) ohne Admin nicht ahndbar | Ortung + Finale machen Teaming unattraktiv; Strikes bleiben automatisch |
+
+## Entscheidungen (aus Rückfragen, 2026-11-27)
+
+- Teamgröße **2** (fest).
+- **Automodus** mit Dauer **30 min / 1 h / 2 h**, vollautomatisch, ohne Admin.
+- Ausgeschiedene dürfen **zuschauen**.
+- Datenhaltung in **SQLite**.
 
 ## Offene Fragen
 
-1. Teamgröße fest 2 oder pro Runde wählbar?
-2. Auf welchem Server/Slot läuft die erste Runde?
-3. Sollen Ausgeschiedene zuschauen dürfen oder wird ihnen der Zugang ganz gesperrt?
-4. Discord-Kanal für die Bekanntmachungen – vorhandener oder neuer?
-5. Speicherung: YAML-Dateien reichen für ~30 Spieler – oder gleich SQLite für die Statistik?
-6. Kill-Belohnung +5 min Folgenzeit: lädt das zum „Farmen“ schwacher Teams ein?
+1. Dauer-Optionen: In der Rückfrage stand „2 h“ zweimal – war eine längere Option gemeint
+   (z. B. 3 h oder 4 h)? Die Liste ist konfigurierbar.
+2. Auf welchem Server/Slot läuft VaPvP?
+3. Minimum 4 / Maximum 20 Spieler pro Runde – passt das?
+4. Soll der Klassik-Modus überhaupt noch gebaut werden?
 
 ## Ablage
 
-- `rules.md` – Spielregeln für die Spieler
+- `rules.md` – Spielregeln
 - `features.md` – Anforderungen an das Plugin
 - `architecture.md` – technischer Aufbau
