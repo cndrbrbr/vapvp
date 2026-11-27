@@ -29,7 +29,8 @@ sich ohne Admin selbst: Lobby, Start, Spiel, Siegerehrung, neue Welt, nächste R
 ## Zielumgebung
 
 - Minecraft **26.3**, Spigot-API, Java 25 (wie BlockWatch und Correctness)
-- Ein eigener Server/Container nur für VaPvP (Lobby-Welt + wechselnde Spielwelt)
+- Eigener Slot **mc6 auf nc3** (2.56.99.112, cndrbrbr.de), Port **25570**, ca. 4–5 GB RAM –
+  nur für VaPvP (Lobby-Welt + wechselnde Spielwelt). Alle anderen Slots sind belegt (geprüft 2026-11-27).
 - SQLite-Datei im Plugin-Ordner
 
 ## Beteiligte
@@ -74,9 +75,11 @@ sich ohne Admin selbst: Lobby, Start, Spiel, Siegerehrung, neue Welt, nächste R
 - Ausgeschiedene dürfen **zuschauen**.
 - Datenhaltung in **SQLite**.
 
+- Betrieb auf **nc3 mc6** (neuer Slot, Port 25570).
+
 ## Offene Fragen
 
-1. Auf welchem Server/Slot läuft VaPvP?
+- keine
 
 ## Ablage
 

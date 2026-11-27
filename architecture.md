@@ -46,7 +46,7 @@
 ## 4. Bausteinsicht
 
 ```
-de.cndrbrbr.vapvp
+io.github.cndrbrbr.vapvp
 ├── VaPvPPlugin              Einstieg, Verdrahtung, Lebenszyklus, Wiederaufnahme
 ├── round
 │   ├── RoundStateMachine    Phasen + Übergänge, Sieg-/Unentschieden-Ermittlung
@@ -225,7 +225,8 @@ Beim **regulären** Herunterfahren werden keine Platzhalter erzeugt und keine St
 
 ## 8. Verteilungssicht
 
-- Eigener Docker-Container mit Spigot 26.3 (wie die übrigen mc-Slots), Plugin-JAR unter `plugins/`.
+- Neuer Slot **mc6** im minecraftHostingServer auf **nc3** (2.56.99.112), Port 25570,
+  Spigot 26.3, Speicher ca. 4–5 GB. Plugin-JAR unter `plugins/`.
 - `server.properties`: `level-name=vapvp_lobby`; Spielwelten erzeugt das Plugin selbst.
   End in `bukkit.yml` deaktiviert (`allow-end: false`).
 - Dateien: `plugins/VaPvP/config.yml`, `items.yml`, `kits.yml`, `messages_de.yml`, `vapvp.db`.
