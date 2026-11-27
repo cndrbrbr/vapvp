@@ -1,0 +1,45 @@
+# VaPvP – Konfiguration (Automodus)
+# Zeiten in Sekunden, Dauern in Minuten, Anteile als Bruchteil der Spieldauer T.
+
+# Lobby-Welt; leer = Hauptwelt des Servers (level-name)
+lobby-world: ""
+# Spielwelt; wird beim ersten Start erzeugt, falls sie fehlt
+game-world: vapvp_game
+
+auto:
+  # Wählbare Spieldauern in Minuten
+  durations: [30, 60, 120, 180]
+  # Dauer, wenn niemand abstimmt
+  default-duration: 60
+  min-players: 4
+  max-players: 30
+  # Countdown in der Lobby, sobald min-players erreicht sind
+  countdown-long: 180
+  # verkürzter Countdown bei voller Lobby oder wenn alle bereit sind
+  countdown-short: 30
+  # Startpodeste: so lange ist Bewegung gesperrt
+  start-freeze: 10
+  # Siegerehrung, danach zurück in die Lobby
+  end-celebration: 30
+  # Zusätzliche Herzen für einen Einzelspieler bei ungerader Spielerzahl
+  solo-bonus-hearts: 4
+
+  scaling:
+    peace: 0.10
+    border-shrink-start: 0.20
+    border-final-at: 0.90
+    border-final-size: 50
+    first-reveal: 0.25
+    reveal-interval: 0.15
+    inactivity: 0.15
+    finale: 0.75
+    finale-teams: 3
+    offline-limit: 0.10
+    border-min: 200
+    border-max: 1500
+    # Seitenlänge pro Team je Dauer (Minuten: Blöcke), dazwischen linear
+    border-base:
+      30: 150
+      60: 225
+      120: 300
+      180: 350

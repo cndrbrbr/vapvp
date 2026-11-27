@@ -7,7 +7,32 @@ Im **Automodus** läuft der Server ohne Admin: Lobby, Abstimmung über die Dauer
 Auto-Start, alle Phasen auf die Dauer skaliert, Siegerehrung, neue Welt, nächste Runde.
 Statistik in SQLite.
 
-Status: **Entwurf**
+Status: **0.1.0** – Kernrunde (Lobby, Teams, Abstimmung, Auto-Start, ein Leben, Sieg, Zuschauer).
+Ziel-Server: nc3 mc6 (Port 25570).
+
+## Stand 0.1
+
+- Lobby (Hauptwelt): Uhr = Spieldauer wählen, Farbstoff = bereit; Seitenleiste mit Stimmen und Countdown
+- Teams: `/vp team <spieler>` (gegenseitig = Team), Rest wird zugelost, Einzelspieler +4 Herzen
+- Auto-Start ab 4 Spielern (3 min), voll (30) oder alle bereit → 30 s
+- Spielwelt `vapvp_game`, Grenze nach Teamanzahl und Dauer, Startpodeste mit 10 s Bewegungssperre
+- Friedenszeit 10 % der Dauer, danach PvP; kein Friendly Fire
+- Tod = raus → Zuschauer (`/vp spec <spieler>`, eigener Chat)
+- Sieg: letztes Team, oder bei Zeitablauf Unentschieden-Regel (Lebende → Kills → Herzen → Los)
+- Siegerehrung 30 s, danach zurück in die Lobby
+
+Noch **nicht** in 0.1: schrumpfende Grenze, Ortung, Finale/Sudden Death, Startausrüstung (0.2/0.4),
+neue Welt pro Runde und SQLite/Wiederaufnahme nach Absturz (0.3), Platzhalter bei Logout (0.4).
+Nether/End sind vorerst gesperrt.
+
+## Bauen
+
+```
+docker run --rm -v $PWD:/src -v /root/.m2:/root/.m2 -w /src maven:3.9-eclipse-temurin-25 mvn -q -B package
+```
+
+## Dokumente
+
 
 - [rules.md](rules.md) – Spielregeln
 - [features.md](features.md) – Funktionsumfang

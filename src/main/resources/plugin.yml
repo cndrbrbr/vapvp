@@ -1,0 +1,17 @@
+name: VaPvP
+version: ${project.version}
+main: io.github.cndrbrbr.vapvp.VaPvPPlugin
+api-version: '26.3'
+author: cndrbrbr
+description: '${project.description}'
+
+commands:
+  vapvp:
+    description: VaPvP - Varo mit PvP-Schwerpunkt
+    usage: /<command> <team|vote|bereit|status|spec|forcestart|abort|reload>
+    aliases: [vp]
+
+permissions:
+  vapvp.admin:
+    description: Darf Runden erzwingen/abbrechen und die Konfiguration neu laden
+    default: op
