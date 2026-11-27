@@ -101,7 +101,7 @@ de.cndrbrbr.vapvp
 | `peaceEnd` | 0,10 · T |
 | `borderShrinkStart` | 0,20 · T |
 | `borderFinalAt` | 0,90 · T, Endgröße 50 |
-| `borderStartSize` | clamp(√teams · base(T), 200, 1500); base: 30 min 150, 1 h 225, 2 h 300 (Zwischenwerte linear) |
+| `borderStartSize` | clamp(√teams · base(T), 200, 1500); base: 30 min 150, 1 h 225, 2 h 300, 3 h 350 (Zwischenwerte linear) |
 | `reveals` | 0,25 · T, dann alle 0,15 · T bis Finale |
 | `inactivityThreshold` | 0,15 · T |
 | `finaleAt` | max(peaceEnd, min(0,75 · T, Zeitpunkt „≤ 3 Teams“)) – letzteres dynamisch |
@@ -110,8 +110,8 @@ de.cndrbrbr.vapvp
 | `chestBreakSeconds` | 20 |
 
 Alle Faktoren stehen in `config.yml` unter `auto.scaling`. Die Dauer-Optionen sind eine Liste
-(`auto.durations: [30, 60, 120]`), d. h. weitere Dauern brauchen keinen Code. Unit-Tests prüfen
-die Tabelle aus rules.md 6.3 für alle drei Dauern.
+(`auto.durations: [30, 60, 120, 180]`), d. h. weitere Dauern brauchen keinen Code. Unit-Tests prüfen
+die Tabelle aus rules.md 6.3 für alle vier Dauern. Spielerzahl: `auto.min-players: 4`, `auto.max-players: 30`.
 
 ## 6. Datenmodell (SQLite)
 
@@ -253,7 +253,7 @@ Beim **regulären** Herunterfahren werden keine Platzhalter erzeugt und keine St
 | E4 | Platzhalter als Mob statt NPC-Bibliothek | keine Abhängigkeit (Citizens o. ä.) |
 | E5 | Neue Welt pro Runde statt Zurücksetzen | sauber, kein Rückbau nötig, Abwechslung |
 | E6 | Eigene Events zwischen den Diensten | lose Kopplung |
-| E7 | Automodus zuerst, Klassik später | Automodus ist das gewünschte Hauptspiel |
+| E7 | Nur Automodus, Klassik zurückgestellt | Automodus ist das gewünschte Hauptspiel |
 
 ## 11. Risiken / technische Schulden
 

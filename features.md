@@ -2,7 +2,7 @@
 
 > Entwurf v0.2 – Stand 2026-11-27. Was das Plugin können muss, damit die [Regeln](rules.md)
 > technisch durchgesetzt werden. Priorität: **M** = Muss (MVP), **S** = Soll, **K** = Kann.
-> Der **Automodus** ist der Hauptmodus und kommt zuerst; der Klassik-Modus folgt später.
+> Der **Automodus** ist der Hauptmodus und kommt zuerst; der Klassik-Modus ist **zurückgestellt**.
 
 ## F1 Spielablauf (beide Modi)
 
@@ -21,11 +21,11 @@
 | F2.1 | Lobby-Welt (kleine Plattform), Spieler landen beim Join dort im Abenteuermodus | M |
 | F2.2 | Team-Einladung `/vp team <spieler>` (gegenseitig = Team), auflösen mit `/vp team verlassen` | M |
 | F2.3 | Zufälliges Zulosen ohne Partner, Einzelspieler bei ungerader Zahl mit +4 Herzen | M |
-| F2.4 | Abstimmung über die Dauer per Hotbar-Item + Menü (30 min / 1 h / 2 h), Anzeige im Scoreboard | M |
+| F2.4 | Abstimmung über die Dauer per Hotbar-Item + Menü (30 min / 1 h / 2 h / 3 h), Anzeige im Scoreboard | M |
 | F2.5 | „Bereit“-Knopf | S |
 | F2.6 | Auto-Start: min. 4 Spieler → 3 min Countdown, voll/alle bereit → 30 s, Abbruch bei < 4 | M |
 | F2.7 | Nachzügler nach dem Start → Zuschauer | M |
-| F2.8 | Mindest-/Höchstspielerzahl und Dauer-Optionen konfigurierbar | M |
+| F2.8 | Mindest-/Höchstspielerzahl (Standard 4 / 30, Überzählige → Zuschauer) und Dauer-Optionen konfigurierbar | M |
 
 ## F3 Automodus – Zeitskalierung
 
@@ -114,7 +114,7 @@
 | F11.4 | `status.json` für die Webseite (laufende Runde, letzte Sieger) | S |
 | F11.5 | Discord-Webhook (Rundenstart, Kills, Sieg) | K |
 
-## F12 Klassik-Modus (später)
+## F12 Klassik-Modus (zurückgestellt)
 
 | ID | Feature | Prio |
 |---|---|---|
@@ -137,7 +137,7 @@
 |---|---|---|
 | `/vp team <spieler>` | Einladen / Einladung annehmen | alle (Lobby) |
 | `/vp team verlassen` | Team auflösen | alle (Lobby) |
-| `/vp vote <30\|60\|120>` | Dauer wählen (auch per Menü) | alle (Lobby) |
+| `/vp vote <30\|60\|120\|180>` | Dauer wählen (auch per Menü) | alle (Lobby) |
 | `/vp bereit` | Bereit melden | alle (Lobby) |
 | `/vp status` | Phase, Restzeit, lebende Teams | alle |
 | `/vp spec <spieler>` | Zuschauen bei einem Spieler | Zuschauer |

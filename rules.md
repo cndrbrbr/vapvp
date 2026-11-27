@@ -6,14 +6,14 @@
 
 Es gibt zwei Spielmodi:
 
-| | **Automodus** (Hauptmodus) | **Klassik-Modus** |
+| | **Automodus** (Hauptmodus) | **Klassik-Modus** (zurückgestellt) |
 |---|---|---|
-| Dauer | eine Runde von **30 min, 1 h oder 2 h** am Stück | mehrere Wochen, Folgen pro Tag |
+| Dauer | eine Runde von **30 min, 1 h, 2 h oder 3 h** am Stück | mehrere Wochen, Folgen pro Tag |
 | Spielleitung | **keine** – Start, Ablauf, Ende, Neustart automatisch | Admin legt Teams an und startet |
 | Zeitskala | alles skaliert auf die gewählte Dauer | Spieltage |
 
 Die Abschnitte 1–5 gelten für beide Modi, Abschnitt 6 nur für den Automodus, Abschnitt 7 nur für
-den Klassik-Modus.
+den Klassik-Modus. **Der Klassik-Modus ist zurückgestellt** und wird vorerst nicht gebaut.
 
 ---
 
@@ -86,10 +86,10 @@ oder am Spawn Fallen zu bauen. Im Klassik-Modus kann die Spielleitung zusätzlic
 2. Teams bilden: `/vp team <spieler>` lädt ein, der andere bestätigt mit demselben Befehl.
    Wer beim Start keinen Partner hat, wird **zufällig** zugelost. Bei ungerader Spielerzahl spielt
    ein Spieler allein und bekommt **+4 Herzen** Maximalleben.
-3. **Dauer wählen:** Jeder Spieler stimmt per Lobby-Menü ab: **30 min / 1 h / 2 h**.
+3. **Dauer wählen:** Jeder Spieler stimmt per Lobby-Menü ab: **30 min / 1 h / 2 h / 3 h**.
    Mehrheit gewinnt, bei Gleichstand die kürzere Dauer.
 4. **Start:** Sind mindestens **4 Spieler** (2 Teams) da, beginnt ein Countdown von **3 Minuten**.
-   Bei voller Lobby (Standard 20 Spieler) oder wenn alle „bereit“ geklickt haben: **30 Sekunden**.
+   Bei voller Lobby (**30 Spieler** = 15 Teams; weitere Spieler werden Zuschauer) oder wenn alle „bereit“ geklickt haben: **30 Sekunden**.
    Fällt die Spielerzahl unter 4, wird der Countdown abgebrochen.
 5. Wer nach dem Start kommt, ist **Zuschauer** und spielt die nächste Runde.
 
@@ -102,29 +102,30 @@ Damit auch kurze Runden kampfbetont sind, gibt es eine Startausrüstung je Dauer
 | 30 min | Eisenschwert, Eisenrüstung, Bogen + 16 Pfeile, Steinwerkzeug, 16 Steaks, 1 Goldener Apfel |
 | 1 h | Steinschwert, Lederrüstung, Steinwerkzeug, 8 Steaks |
 | 2 h | 4 Steaks |
+| 3 h | 4 Steaks |
 
 ### 6.3 Zeitplan – skaliert auf die Dauer *T*
 
 Alle Phasen werden als **Anteil der Spieldauer** berechnet:
 
-| Ereignis | Anteil von *T* | 30 min | 1 h | 2 h |
-|---|---|---|---|---|
-| Friedenszeit | 0 – 10 % | 3 min | 6 min | 12 min |
-| Grenze beginnt zu schrumpfen | 20 % | 6 min | 12 min | 24 min |
-| Ortung aller Teams | alle 15 % ab 25 % | alle 4,5 min | alle 9 min | alle 18 min |
-| Inaktivitäts-Ortung (kein Kampf seit) | 15 % | 4,5 min | 9 min | 18 min |
-| **Finale** (Dauer-Ortung) | 75 % *oder* ≤ 3 Teams übrig | 22,5 min | 45 min | 90 min |
-| Grenze erreicht Endgröße 50 × 50 | 90 % | 27 min | 54 min | 108 min |
-| **Sudden Death** | 100 % | 30 min | 60 min | 120 min |
+| Ereignis | Anteil von *T* | 30 min | 1 h | 2 h | 3 h |
+|---|---|---|---|---|---|
+| Friedenszeit | 0 – 10 % | 3 min | 6 min | 12 min | 18 min |
+| Grenze beginnt zu schrumpfen | 20 % | 6 min | 12 min | 24 min | 36 min |
+| Ortung aller Teams | alle 15 % ab 25 % | alle 4,5 min | alle 9 min | alle 18 min | alle 27 min |
+| Inaktivitäts-Ortung (kein Kampf seit) | 15 % | 4,5 min | 9 min | 18 min | 27 min |
+| **Finale** (Dauer-Ortung) | 75 % *oder* ≤ 3 Teams übrig | 22,5 min | 45 min | 90 min | 135 min |
+| Grenze erreicht Endgröße 50 × 50 | 90 % | 27 min | 54 min | 108 min | 162 min |
+| **Sudden Death** | 100 % | 30 min | 60 min | 120 min | 180 min |
 
 Das Finale beginnt frühestens nach der Friedenszeit.
 
 **Startgröße der Welt** richtet sich nach Teamanzahl und Dauer
-(Fläche pro Team: 30 min ≈ 150 × 150, 1 h ≈ 225 × 225, 2 h ≈ 300 × 300):
+(Fläche pro Team: 30 min ≈ 150 × 150, 1 h ≈ 225 × 225, 2 h ≈ 300 × 300, 3 h ≈ 350 × 350):
 
 > Seitenlänge = √(Teams) × Basis(T), mindestens 200, höchstens 1500 Blöcke
 
-Beispiel: 6 Teams, 1 h → √6 × 225 ≈ **550 × 550**.
+Beispiele: 6 Teams, 1 h → √6 × 225 ≈ **550 × 550**; 15 Teams, 3 h → √15 × 350 ≈ **1360 × 1360**.
 
 ### 6.4 Sudden Death und Unentschieden
 
@@ -157,7 +158,9 @@ Beispiel: 6 Teams, 1 h → √6 × 225 ≈ **550 × 550**.
 3. Die Spielwelt wird gelöscht und durch eine **neue Welt mit zufälligem Seed** ersetzt.
    Danach öffnet die Lobby die nächste Abstimmung.
 
-## 7. Klassik-Modus (mehrtägig, mit Spielleitung)
+## 7. Klassik-Modus (mehrtägig, mit Spielleitung) – zurückgestellt
+
+> Wird vorerst nicht umgesetzt. Die Regeln bleiben als Referenz stehen.
 
 - Spielleitung legt Teams an (`/vp team create`) und startet (`/vp start`).
 - **Folgen:** 20 Minuten pro Tag, Tageswechsel 06:00, mindestens 3 Folgen pro Woche (sonst Strike).

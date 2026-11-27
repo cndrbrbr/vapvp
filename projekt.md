@@ -7,7 +7,7 @@
 VaPvP ist ein Spigot-Plugin, das Varo-Runden auf einem Minecraft-Server durchführt.
 Varo lebt vom Grundsatz „ein Leben, Teams zu zweit, letztes Team gewinnt“. Klassisch dauert eine
 Runde Wochen, und viele Teams verstecken sich in Bunkern. VaPvP macht daraus ein **kompaktes,
-kampfbetontes Spiel**: Im **Automodus** läuft eine Runde wahlweise **30 min, 1 h oder 2 h** – alle
+kampfbetontes Spiel**: Im **Automodus** läuft eine Runde wahlweise **30 min, 1 h, 2 h oder 3 h** – alle
 Phasen, die Grenze und die Ortung skalieren automatisch auf diese Dauer, und der Server betreibt
 sich ohne Admin selbst: Lobby, Start, Spiel, Siegerehrung, neue Welt, nächste Runde.
 
@@ -15,7 +15,7 @@ sich ohne Admin selbst: Lobby, Start, Spiel, Siegerehrung, neue Welt, nächste R
 
 1. **Vollautomatisch:** Eine Runde startet, läuft und endet ohne Spielleitung, danach beginnt die
    nächste. Auch ein Neustart des Servers wird selbständig behandelt.
-2. **Skalierend:** Dieselben Regeln funktionieren für 30 min, 1 h und 2 h und für 4–20 Spieler.
+2. **Skalierend:** Dieselben Regeln funktionieren für 30 min, 1 h, 2 h und 3 h und für 4–30 Spieler.
 3. **PvP statt Bunkern:** Ortung, Kill-Belohnung und schrumpfende Grenze erzwingen Kämpfe.
 4. **Fair und nachvollziehbar:** Jede automatische Entscheidung wird in SQLite gespeichert.
 5. **Wiederspielwert:** Statistik und Ranglisten über alle Runden hinweg.
@@ -51,7 +51,7 @@ sich ohne Admin selbst: Lobby, Start, Spiel, Siegerehrung, neue Welt, nächste R
 | **0.5** | Regeln: Strikes, Gegenstandsregeln, Ranglisten | F8.1–F8.2, F9.4–F9.5, F11.2 |
 | **0.6** | Truhen-Sperre, Testmodus, status.json | F10, F13.3, F11.4 |
 | **1.0** | Testrunden mit echten Spielern (je Dauer mind. eine), Balancing, Doku | – |
-| **1.x** | Klassik-Modus | F12 |
+| (zurückgestellt) | Klassik-Modus | F12 |
 
 ## Risiken
 
@@ -68,17 +68,15 @@ sich ohne Admin selbst: Lobby, Start, Spiel, Siegerehrung, neue Welt, nächste R
 ## Entscheidungen (aus Rückfragen, 2026-11-27)
 
 - Teamgröße **2** (fest).
-- **Automodus** mit Dauer **30 min / 1 h / 2 h**, vollautomatisch, ohne Admin.
+- **Automodus** mit Dauer **30 min / 1 h / 2 h / 3 h**, vollautomatisch, ohne Admin.
+- **4 bis 30 Spieler** pro Runde.
+- **Klassik-Modus zurückgestellt.**
 - Ausgeschiedene dürfen **zuschauen**.
 - Datenhaltung in **SQLite**.
 
 ## Offene Fragen
 
-1. Dauer-Optionen: In der Rückfrage stand „2 h“ zweimal – war eine längere Option gemeint
-   (z. B. 3 h oder 4 h)? Die Liste ist konfigurierbar.
-2. Auf welchem Server/Slot läuft VaPvP?
-3. Minimum 4 / Maximum 20 Spieler pro Runde – passt das?
-4. Soll der Klassik-Modus überhaupt noch gebaut werden?
+1. Auf welchem Server/Slot läuft VaPvP?
 
 ## Ablage
 
