@@ -46,6 +46,17 @@ public final class VpCommand implements TabExecutor {
             case "abort" -> {
                 if (admin(sender) && !rounds.abort()) Msg.send(sender, "Es läuft keine Runde.");
             }
+            case "lobby" -> {
+                if (admin(sender)) {
+                    if (!(sender instanceof org.bukkit.entity.Player p) || !lobby.isLobby(p.getWorld())) {
+                        Msg.send(sender, "Im Spiel in der Lobby-Welt an der gewünschten Stelle stehen.");
+                    } else {
+                        var l = p.getLocation();
+                        plugin.room().build(new org.bukkit.Location(l.getWorld(), l.getBlockX(), l.getBlockY() - 1, l.getBlockZ()));
+                        Msg.send(sender, "Lobby-Raum hier gebaut, Weltspawn in den Raum gesetzt.");
+                    }
+                }
+            }
             case "reload" -> {
                 if (admin(sender)) {
                     plugin.reloadAll();
@@ -65,7 +76,7 @@ public final class VpCommand implements TabExecutor {
         Msg.send(s, ChatColor.YELLOW + "/vp status" + ChatColor.RESET + " – Stand der Runde");
         Msg.send(s, ChatColor.YELLOW + "/vp spec <spieler>" + ChatColor.RESET + " – als Zuschauer mitschauen");
         if (s.hasPermission(ADMIN)) {
-            Msg.send(s, ChatColor.YELLOW + "/vp forcestart [minuten] | abort | reload");
+            Msg.send(s, ChatColor.YELLOW + "/vp forcestart [minuten] | abort | reload | lobby");
         }
     }
 
@@ -204,7 +215,7 @@ public final class VpCommand implements TabExecutor {
         List<String> out = new ArrayList<>();
         if (args.length == 1) {
             List<String> subs = new ArrayList<>(List.of("team", "vote", "bereit", "status", "spec"));
-            if (s.hasPermission(ADMIN)) subs.addAll(List.of("forcestart", "abort", "reload"));
+            if (s.hasPermission(ADMIN)) subs.addAll(List.of("forcestart", "abort", "reload", "lobby"));
             subs.stream().filter(x -> x.startsWith(args[0].toLowerCase())).forEach(out::add);
         } else if (args.length == 2) {
             switch (args[0].toLowerCase()) {

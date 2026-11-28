@@ -93,7 +93,7 @@ public final class RoundManager {
         World w = Bukkit.getWorld(name);
         if (w == null) {
             plugin.getLogger().info("Erzeuge Spielwelt " + name + " …");
-            w = new WorldCreator(name).createWorld();
+            w = new WorldCreator(name).type(org.bukkit.WorldType.NORMAL).createWorld();
         }
         return w;
     }
@@ -434,6 +434,9 @@ public final class RoundManager {
                 ChatColor.GRAY + names);
         Msg.broadcast(ChatColor.GOLD + "★ " + (winner == null ? "Kein Sieger" : winner.display() + ChatColor.GOLD
                 + " (" + names + ") gewinnt " + why) + "!");
+        if (winner != null) {
+            plugin.room().addWinner(winner.color() + names + ChatColor.GRAY + " (" + Msg.duration(r.schedule().durationMinutes()) + ")");
+        }
         Msg.broadcast(ChatColor.GRAY + "Spielzeit " + Msg.time(r.elapsed()) + ". Kills:");
         r.participants().stream()
                 .filter(p -> p.kills() > 0)
@@ -543,6 +546,30 @@ public final class RoundManager {
     public boolean isSpectator(UUID u) {
         Round r = round;
         return r != null && phase.inRound() && !r.isAlive(u);
+    }
+
+    // ================================================================ Statustafel in der Lobby
+
+    /** Zeilen für die schwebende Statustafel über den Abstimmungssteinen. */
+    public List<String> boardLines() {
+        List<String> l = new ArrayList<>();
+        l.add(ChatColor.RED + "" + ChatColor.BOLD + "VaPvP");
+        Round r = round;
+        var cfg = plugin.cfg();
+        if (r == null) {
+            l.add(ChatColor.GRAY + "Spieler: " + ChatColor.WHITE + lobby.count() + "/" + cfg.autoStart().maxPlayers()
+                    + ChatColor.GRAY + "  Bereit: " + ChatColor.WHITE + lobby.readyCount());
+            l.add(ChatColor.GRAY + "Spieldauer: " + ChatColor.YELLOW + Msg.duration(forcedDuration != null ? forcedDuration : lobby.votes().result()));
+            l.add(countdown == AutoStartPolicy.NONE
+                    ? ChatColor.GRAY + "Warte auf " + Math.max(0, cfg.autoStart().minPlayers() - lobby.count()) + " Spieler …"
+                    : ChatColor.GREEN + "Start in " + Msg.time(countdown));
+        } else {
+            l.add(ChatColor.GRAY + "Runde läuft: " + ChatColor.WHITE + phase.label());
+            l.add(ChatColor.GRAY + "Restzeit: " + ChatColor.WHITE + Msg.time(r.schedule().suddenDeathAt() - Math.max(0, r.elapsed())));
+            l.add(ChatColor.GRAY + "Teams: " + ChatColor.WHITE + r.aliveTeams().size() + "/" + r.teams().size()
+                    + ChatColor.GRAY + "  Spieler: " + ChatColor.WHITE + r.alivePlayers());
+        }
+        return l;
     }
 
     // ================================================================ Seitenleiste

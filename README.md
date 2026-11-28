@@ -7,12 +7,15 @@ Im **Automodus** läuft der Server ohne Admin: Lobby, Abstimmung über die Dauer
 Auto-Start, alle Phasen auf die Dauer skaliert, Siegerehrung, neue Welt, nächste Runde.
 Statistik in SQLite.
 
-Status: **0.1.0** – Kernrunde (Lobby, Teams, Abstimmung, Auto-Start, ein Leben, Sieg, Zuschauer).
+Status: **0.1.1** – Kernrunde (Lobby, Teams, Abstimmung, Auto-Start, ein Leben, Sieg, Zuschauer).
 Ziel-Server: nc3 mc6 (Port 25570).
 
 ## Stand 0.1
 
-- Lobby (Hauptwelt): Uhr = Spieldauer wählen, Farbstoff = bereit; Seitenleiste mit Stimmen und Countdown
+- Lobby (flache Hauptwelt) im Stil von BuildContest: offener Raum aus Grundgestein mit Leuchtsteinband,
+  Abstimmungssteine je Spieldauer (Rechtsklick aufs Schild), schwebende Statustafel, leuchtende Siegertafel
+  (letzte 10 Runden, `sieger.yml`). Wird beim ersten Start am Spawn gebaut, `/vp lobby` stellt ihn neu auf.
+- Außerdem: Uhr = Spieldauer wählen, Farbstoff = bereit; Seitenleiste mit Stimmen und Countdown
 - Teams: `/vp team <spieler>` (gegenseitig = Team), Rest wird zugelost, Einzelspieler +4 Herzen
 - Auto-Start ab 2 Spielern (3 min), voll (30) oder alle bereit → 30 s; 2 Spieler = 1 gegen 1
 - Spielwelt `vapvp_game`, Grenze nach Teamanzahl und Dauer, Startpodeste mit 10 s Bewegungssperre
