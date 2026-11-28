@@ -43,8 +43,8 @@
 | ID | Feature | Prio |
 |---|---|---|
 | F4.1 | Nach Spielende alle in die Lobby, Ergebnis in SQLite | M |
-| F4.2 | Alte Spielwelt (Overworld + Nether) entladen und löschen | M |
-| F4.3 | Neue Welt mit zufälligem Seed erzeugen, Spawn auf festem Land suchen (kein Ozean) | M |
+| F4.2 | Alte Spielwelt (Overworld + Nether) entladen und löschen – **umgesetzt 0.1.2** | M |
+| F4.3 | Neue Welt mit zufälligem Seed erzeugen, Spawn auf festem Land suchen (kein Ozean) – **umgesetzt 0.1.2** | M |
 | F4.4 | Chunks innerhalb der Startgrenze schrittweise vorgenerieren, während die Lobby wartet | S |
 | F4.5 | Absturz/Neustart während einer Runde: Runde fortsetzen, wenn ≥ 50 % der Lebenden innerhalb von 5 min zurück sind (60 s Schutz-Countdown), sonst Runde als „abgebrochen“ werten | M |
 

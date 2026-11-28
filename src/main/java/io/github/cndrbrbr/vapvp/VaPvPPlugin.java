@@ -23,7 +23,7 @@ public final class VaPvPPlugin extends JavaPlugin {
         cfg = VaPvPConfig.load(getConfig());
         lobby = new LobbyService(this);
         rounds = new RoundManager(this, lobby);
-        rounds.gameWorld(); // beim ersten Start erzeugen
+        rounds.initWorlds(); // frische Spielwelt (benutzte nach Neustart ersetzen)
         room = new LobbyRoom(this, lobby, rounds::boardLines);
         getServer().getPluginManager().registerEvents(room, this);
         room.buildIfMissing();

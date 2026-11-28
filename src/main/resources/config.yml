@@ -3,7 +3,7 @@
 
 # Lobby-Welt; leer = Hauptwelt des Servers (level-name)
 lobby-world: ""
-# Spielwelt; wird beim ersten Start erzeugt, falls sie fehlt
+# Namensanfang der Spielwelt; jede Runde bekommt eine neue Welt <name>_<zeit> mit Zufalls-Seed
 game-world: vapvp_game
 
 auto:

@@ -27,7 +27,6 @@ import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.World;
-import org.bukkit.WorldCreator;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.block.Block;
 import org.bukkit.boss.BarColor;
@@ -47,6 +46,7 @@ public final class RoundManager {
 
     private final VaPvPPlugin plugin;
     private final LobbyService lobby;
+    private final GameWorlds worlds;
     private final Random random = new Random();
     private final Scoreboard board;
     private final BossBar bar;
@@ -62,6 +62,7 @@ public final class RoundManager {
     public RoundManager(VaPvPPlugin plugin, LobbyService lobby) {
         this.plugin = plugin;
         this.lobby = lobby;
+        this.worlds = new GameWorlds(plugin);
         this.board = Bukkit.getScoreboardManager().getNewScoreboard();
         this.bar = Bukkit.createBossBar("VaPvP", BarColor.YELLOW, BarStyle.SOLID);
     }
@@ -88,14 +89,19 @@ public final class RoundManager {
 
     // ================================================================ Spielwelt
 
+    /** Admin: neue Spielwelt erzwingen (nur ohne laufende Runde). */
+    public boolean newWorld() {
+        if (round != null) return false;
+        worlds.reset();
+        return true;
+    }
+
+    public void initWorlds() {
+        worlds.init();
+    }
+
     public World gameWorld() {
-        String name = plugin.cfg().gameWorld();
-        World w = Bukkit.getWorld(name);
-        if (w == null) {
-            plugin.getLogger().info("Erzeuge Spielwelt " + name + " …");
-            w = new WorldCreator(name).type(org.bukkit.WorldType.NORMAL).createWorld();
-        }
-        return w;
+        return worlds.world();
     }
 
     public Location gameSpawn() {
@@ -253,6 +259,7 @@ public final class RoundManager {
         Schedule schedule = Schedule.of(minutes, teams.size(), cfg.scaling());
         Round r = new Round(schedule, teams, names, cfg.startFreeze());
 
+        worlds.markUsed();
         World w = gameWorld();
         Location center = gameSpawn();
         w.setDifficulty(Difficulty.NORMAL);
@@ -482,13 +489,13 @@ public final class RoundManager {
         deathLocations.clear();
         clearBoardTeams();
         lobby.resetForNextRound();
-        World w = Bukkit.getWorld(plugin.cfg().gameWorld());
-        if (w != null) w.getWorldBorder().reset();
         for (Player p : Bukkit.getOnlinePlayers()) {
             p.setInvulnerable(false);
             lobby.enter(p);
         }
-        Msg.broadcast("Willkommen zurück in der Lobby! Die nächste Runde startet automatisch.");
+        Msg.broadcast("Willkommen zurück in der Lobby! Die Welt wird neu erzeugt, die nächste Runde startet automatisch.");
+        // Einen Tick später, damit alle Spieler die alte Welt sicher verlassen haben
+        Bukkit.getScheduler().runTaskLater(plugin, worlds::reset, 2L);
     }
 
     // ================================================================ Join / Zuschauer

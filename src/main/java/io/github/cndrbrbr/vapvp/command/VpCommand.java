@@ -46,6 +46,12 @@ public final class VpCommand implements TabExecutor {
             case "abort" -> {
                 if (admin(sender) && !rounds.abort()) Msg.send(sender, "Es läuft keine Runde.");
             }
+            case "neuewelt" -> {
+                if (admin(sender)) {
+                    Msg.send(sender, rounds.newWorld() ? "Neue Spielwelt erzeugt: " + rounds.gameWorld().getName()
+                            : "Geht nur, wenn keine Runde läuft.");
+                }
+            }
             case "lobby" -> {
                 if (admin(sender)) {
                     if (!(sender instanceof org.bukkit.entity.Player p) || !lobby.isLobby(p.getWorld())) {
@@ -76,7 +82,7 @@ public final class VpCommand implements TabExecutor {
         Msg.send(s, ChatColor.YELLOW + "/vp status" + ChatColor.RESET + " – Stand der Runde");
         Msg.send(s, ChatColor.YELLOW + "/vp spec <spieler>" + ChatColor.RESET + " – als Zuschauer mitschauen");
         if (s.hasPermission(ADMIN)) {
-            Msg.send(s, ChatColor.YELLOW + "/vp forcestart [minuten] | abort | reload | lobby");
+            Msg.send(s, ChatColor.YELLOW + "/vp forcestart [minuten] | abort | reload | lobby | neuewelt");
         }
     }
 
@@ -215,7 +221,7 @@ public final class VpCommand implements TabExecutor {
         List<String> out = new ArrayList<>();
         if (args.length == 1) {
             List<String> subs = new ArrayList<>(List.of("team", "vote", "bereit", "status", "spec"));
-            if (s.hasPermission(ADMIN)) subs.addAll(List.of("forcestart", "abort", "reload", "lobby"));
+            if (s.hasPermission(ADMIN)) subs.addAll(List.of("forcestart", "abort", "reload", "lobby", "neuewelt"));
             subs.stream().filter(x -> x.startsWith(args[0].toLowerCase())).forEach(out::add);
         } else if (args.length == 2) {
             switch (args[0].toLowerCase()) {
